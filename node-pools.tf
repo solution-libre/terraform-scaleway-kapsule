@@ -33,6 +33,8 @@ resource "scaleway_k8s_pool" "this" {
   root_volume_size_in_gb = try(each.value.root_volume_size_in_gb, null)
   security_group_id      = length(try(each.value.security_group_rules, [])) > 0 ? scaleway_instance_security_group.this[each.key].id : null
 
+  labels = try(each.value.labels, null)
+
   dynamic "taints" {
     for_each = try(each.value.taints, [])
 
